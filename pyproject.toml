@@ -105,8 +105,8 @@ module = ['psycopg.*', 'numpy.*']
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
-testpaths = ['tests']
-addopts = '-v'
+testpaths = ['speedups', 'tests']
+addopts = '-v --doctest-modules'
 
 [tool.cibuildwheel]
 # pp*/i686/win32 are defensive (already opt-in since cibuildwheel 3.0).
@@ -145,6 +145,8 @@ commands = [
   [
     "pytest",
     "{tox_root}/tests",
+    "--pyargs",
+    "speedups",
     "--import-mode=importlib",
     "{posargs}",
   ],
